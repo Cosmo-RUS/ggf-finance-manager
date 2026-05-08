@@ -7,3 +7,9 @@ OUT = ggf
 
 all:
 	$(CC) $(SRC) $(CFLAGS) -o $(OUT)
+
+run:
+	./$(OUT)
+
+clean:
+	rm -f $(OUT)

@@ -1,6 +1,9 @@
 #include <stdio.h>
 
-#include "include/transaction.h"
+#include "transaction.h"
+#include "file_io.h"
+#include "balance.h"
+#include "reports.h"
 
 int main() {
 
@@ -11,6 +14,10 @@ int main() {
         printf("\n");
         printf("GGF - Financial Manager\n");
         printf("[1] Add transaction\n");
+        printf("[2] Show transactions\n");
+        printf("[3] Show balance\n");
+        printf("[4] Generate category report\n");
+        printf("[5] Generate financial summary\n");
         printf("[0] Exit\n");
 
         printf("Option: ");
@@ -20,6 +27,22 @@ int main() {
 
             case 1:
                 createTransaction();
+                break;
+
+            case 2:
+                readTransactions();
+                break;
+
+            case 3:
+                showBalance();
+                break;
+
+            case 4:
+                generateCategoryReport();
+                break;
+
+            case 5:
+                generateFinancialSummary();
                 break;
 
             case 0:
