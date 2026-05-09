@@ -1,12 +1,14 @@
 #include <stdio.h>
 
-#include "../include/transaction.h"
+#include "transaction.h"
 
-void showBalance() {
+void showBalance()
+{
 
     FILE *file = fopen("data/transactions.csv", "r");
 
-    if(file == NULL) {
+    if (file == NULL)
+    {
         printf("No transactions found\n");
         return;
     }
@@ -16,23 +18,20 @@ void showBalance() {
     float income = 0;
     float expenses = 0;
 
-    while(
-        fscanf(
-            file,
-            "%d,%c,%f,%49[^,],%99[^,],%10s\n",
-            &transaction.id,
-            &transaction.type,
-            &transaction.amount,
-            transaction.category,
-            transaction.description,
-            transaction.date
-        ) == 6
-    ) {
-
-        if(transaction.type == 'I') {
+    while (fscanf(file, "%10s,%s,%c,%49[^,],%f,%159[^,]\n",
+                  transaction.date,
+                  transaction.id,
+                  &transaction.type,
+                  transaction.category,
+                  &transaction.amount,
+                  transaction.description) == 6)
+    {
+        if (transaction.type == 'I')
+        {
             income += transaction.amount;
         }
-        else if(transaction.type == 'G') {
+        else if (transaction.type == 'G')
+        {
             expenses += transaction.amount;
         }
     }

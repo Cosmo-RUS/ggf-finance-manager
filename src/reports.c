@@ -1,20 +1,23 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "../include/transaction.h"
+#include "transaction.h"
 
-void generateCategoryReport() {
+void generateCategoryReport()
+{
 
     FILE *input = fopen("data/transactions.csv", "r");
 
-    if(input == NULL) {
+    if (input == NULL)
+    {
         printf("No transactions found\n");
         return;
     }
 
     FILE *output = fopen("data/category_report.csv", "w");
 
-    if(output == NULL) {
+    if (output == NULL)
+    {
         printf("Error creating report\n");
         fclose(input);
         return;
@@ -24,18 +27,14 @@ void generateCategoryReport() {
 
     Transaction transaction;
 
-    while(
-        fscanf(
-            input,
-            "%d,%c,%f,%49[^,],%99[^,],%10s\n",
-            &transaction.id,
-            &transaction.type,
-            &transaction.amount,
-            transaction.category,
-            transaction.description,
-            transaction.date
-        ) == 6
-    ) {
+    while (fscanf(input, "%10s,%s,%c,%49[^,],%f,%159[^,]\n",
+                  transaction.date,
+                  transaction.id,
+                  &transaction.type,
+                  transaction.category,
+                  &transaction.amount,
+                  transaction.description) == 6)
+    {
         fprintf(output, "%s,%.2f\n", transaction.category, transaction.amount);
     }
 
@@ -43,18 +42,21 @@ void generateCategoryReport() {
     fclose(output);
 }
 
-void generateFinancialSummary() {
+void generateFinancialSummary()
+{
 
     FILE *input = fopen("data/transactions.csv", "r");
 
-    if(input == NULL) {
+    if (input == NULL)
+    {
         printf("No transactions found\n");
         return;
     }
 
     FILE *output = fopen("data/financial_summary.csv", "w");
 
-    if(output == NULL) {
+    if (output == NULL)
+    {
         printf("Error creating summary\n");
         fclose(input);
         return;
@@ -65,23 +67,20 @@ void generateFinancialSummary() {
     float income = 0;
     float expenses = 0;
 
-    while(
-        fscanf(
-            input,
-            "%d,%c,%f,%49[^,],%99[^,],%10s\n",
-            &transaction.id,
-            &transaction.type,
-            &transaction.amount,
-            transaction.category,
-            transaction.description,
-            transaction.date
-        ) == 6
-    ) {
-
-        if(transaction.type == 'I') {
+    while (fscanf(input, "%10s,%s,%c,%49[^,],%f,%159[^,]\n",
+                  transaction.date,
+                  transaction.id,
+                  &transaction.type,
+                  transaction.category,
+                  &transaction.amount,
+                  transaction.description) == 6)
+    {
+        if (transaction.type == 'I')
+        {
             income += transaction.amount;
         }
-        else if(transaction.type == 'G') {
+        else if (transaction.type == 'G')
+        {
             expenses += transaction.amount;
         }
     }

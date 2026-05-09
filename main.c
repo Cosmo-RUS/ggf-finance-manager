@@ -5,12 +5,12 @@
 #include "balance.h"
 #include "reports.h"
 
-int main() {
-
+int main()
+{
     int option;
 
-    do {
-
+    do
+    {
         printf("\n");
         printf("GGF - Financial Manager\n");
         printf("[1] Add transaction\n");
@@ -23,37 +23,36 @@ int main() {
         printf("Option: ");
         scanf("%d", &option);
 
-        switch(option) {
+        switch (option)
+        {
+        case 1:
+            createTransaction();
+            break;
 
-            case 1:
-                createTransaction();
-                break;
+        case 2:
+            readTransactions();
+            break;
 
-            case 2:
-                readTransactions();
-                break;
+        case 3:
+            showBalance();
+            break;
 
-            case 3:
-                showBalance();
-                break;
+        case 4:
+            generateCategoryReport();
+            break;
 
-            case 4:
-                generateCategoryReport();
-                break;
+        case 5:
+            generateFinancialSummary();
+            break;
 
-            case 5:
-                generateFinancialSummary();
-                break;
+        case 0:
+            printf("Goodbye\n");
+            break;
 
-            case 0:
-                printf("Goodbye\n");
-                break;
-
-            default:
-                printf("Invalid option\n");
+        default:
+            printf("Invalid option\n");
         }
-
-    } while(option != 0);
+    } while (option != 0);
 
     return 0;
 }
