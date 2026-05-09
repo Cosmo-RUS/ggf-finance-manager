@@ -1,7 +1,7 @@
 CC = g++
 CFLAGS = -Wall -Iinclude
 
-SRC = src/*.c main.c
+SRC = src/*.c
 
 OUT = build/ggf.out
 
