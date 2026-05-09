@@ -1,15 +1,15 @@
-CC = gcc
+CC = g++
 CFLAGS = -Wall -Iinclude
 
 SRC = src/*.c main.c
 
-OUT = ggf
+OUT = build/ggf.out
 
 all:
 	$(CC) $(SRC) $(CFLAGS) -o $(OUT)
 
 run:
-	./$(OUT)
+	$(OUT)
 
 clean:
 	rm -f $(OUT)
